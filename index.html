@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechStore - Slider Practice</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ========================================
+       Reset & Variables
+       ======================================== */
+      :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary: #10b981;
+        --accent: #f59e0b;
+        --dark: #0f172a;
+        --gray-900: #1e293b;
+        --gray-800: #334155;
+        --gray-700: #475569;
+        --gray-600: #64748b;
+        --gray-400: #94a3b8;
+        --gray-300: #cbd5e1;
+        --gray-200: #e2e8f0;
+        --gray-100: #f1f5f9;
+        --white: #ffffff;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: var(--gray-100);
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      /* ========================================
+       Navigation
+       ======================================== */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 3rem;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        box-shadow: var(--shadow);
+      }
+
+      .nav__logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .nav__links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav__link {
+        color: var(--gray-700);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav__link:hover {
+        color: var(--primary);
+      }
+
+      /* ========================================
+       Hero Slider (Slider 1)
+       ======================================== */
+      .hero {
+        padding-top: 60px;
+      }
+
+      .hero-slider {
+        position: relative;
+        width: 100%;
+        height: 600px;
+        overflow: hidden;
+      }
+
+      .hero-slide {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.6s ease;
+      }
+
+      .hero-slide__content {
+        text-align: center;
+        padding: 2rem;
+        max-width: 800px;
+        z-index: 2;
+      }
+
+      .hero-slide__tag {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        color: var(--white);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-slide__title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: var(--white);
+        margin-bottom: 1rem;
+        line-height: 1.1;
+      }
+
+      .hero-slide__text {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 2rem;
+      }
+
+      .hero-slide__btn {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background: var(--white);
+        color: var(--dark);
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .hero-slide__btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .hero-slide--1 {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      }
+      .hero-slide--2 {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      }
+      .hero-slide--3 {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      }
+
+      .hero-slider .slider-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        border: none;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        font-size: 1.25rem;
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.2s;
+      }
+
+      .hero-slider .slider-btn:hover {
+        background: var(--white);
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      .hero-slider .slider-btn--left {
+        left: 2rem;
+      }
+      .hero-slider .slider-btn--right {
+        right: 2rem;
+      }
+
+      .hero-slider .slider-dots {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.75rem;
+        z-index: 10;
+      }
+
+      .hero-slider .slider-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .hero-slider .slider-dot:hover {
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .hero-slider .slider-dot.active {
+        background: var(--white);
+        transform: scale(1.3);
+      }
+
+      /* ========================================
+       Sections
+       ======================================== */
+      .section {
+        padding: 6rem 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section__header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section__tag {
+        display: inline-block;
+        padding: 0.25rem 1rem;
+        background: var(--primary);
+        color: var(--white);
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+      }
+
+      .section__title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 1rem;
+      }
+
+      .section__description {
+        font-size: 1.1rem;
+        color: var(--gray-600);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* ========================================
+       Products Slider (Slider 2)
+       ======================================== */
+      .products-slider {
+        position: relative;
+        overflow: hidden;
+        padding: 1rem 0;
+      }
+
+      .products-track {
+        display: flex;
+        transition: transform 0.4s ease;
+      }
+
+      .product-card {
+        flex: 0 0 300px;
+        margin-right: 1.5rem;
+        background: var(--white);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .product-card__image {
+        height: 200px;
+        background: var(--gray-200);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+      }
+
+      .product-card__body {
+        padding: 1.5rem;
+      }
+
+      .product-card__category {
+        font-size: 0.75rem;
+        color: var(--primary);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .product-card__title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin: 0.5rem 0;
+      }
+
+      .product-card__price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--secondary);
+      }
+
+      .product-card__price span {
+        font-size: 1rem;
+        color: var(--gray-400);
+        text-decoration: line-through;
+        margin-left: 0.5rem;
+      }
+
+      .products-slider .slider-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        border: none;
+        background: var(--white);
+        border-radius: 50%;
+        font-size: 1.25rem;
+        cursor: pointer;
+        z-index: 10;
+        box-shadow: var(--shadow-lg);
+        transition: all 0.2s;
+      }
+
+      .products-slider .slider-btn:hover {
+        background: var(--primary);
+        color: var(--white);
+      }
+
+      .products-slider .slider-btn--left {
+        left: 0;
+      }
+      .products-slider .slider-btn--right {
+        right: 0;
+      }
+
+      /* ========================================
+       Testimonials Slider (Slider 3)
+       ======================================== */
+      .testimonials-section {
+        background: var(--dark);
+        padding: 6rem 0;
+      }
+
+      .testimonials-section .section__title {
+        color: var(--white);
+      }
+
+      .testimonials-section .section__description {
+        color: var(--gray-400);
+      }
+
+      .testimonials-slider {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+
+      .testimonial-slide {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        opacity: 0;
+        transform: translateX(100%);
+        transition: all 0.5s ease;
+      }
+
+      .testimonial-slide.active {
+        opacity: 1;
+        transform: translateX(0);
+        position: relative;
+      }
+
+      .testimonial-card {
+        background: var(--gray-900);
+        border-radius: 16px;
+        padding: 3rem;
+        text-align: center;
+      }
+
+      .testimonial-card__stars {
+        color: var(--accent);
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .testimonial-card__text {
+        font-size: 1.25rem;
+        color: var(--gray-300);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        font-style: italic;
+      }
+
+      .testimonial-card__author {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+      }
+
+      .testimonial-card__avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--white);
+        font-weight: 700;
+      }
+
+      .testimonial-card__info h4 {
+        color: var(--white);
+        font-weight: 600;
+      }
+
+      .testimonial-card__info p {
+        color: var(--gray-400);
+        font-size: 0.875rem;
+      }
+
+      .testimonials-slider .slider-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 2rem;
+      }
+
+      .testimonials-slider .slider-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--gray-700);
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .testimonials-slider .slider-dot:hover {
+        background: var(--gray-500);
+      }
+
+      .testimonials-slider .slider-dot.active {
+        background: var(--primary);
+        transform: scale(1.3);
+      }
+
+      /* ========================================
+       Image Gallery Slider (Slider 4)
+       ======================================== */
+      .gallery-slider {
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 16px;
+      }
+
+      .gallery-main {
+        position: relative;
+        height: 500px;
+        overflow: hidden;
+      }
+
+      .gallery-slide {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s ease;
+      }
+
+      .gallery-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .gallery-slide__caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 2rem;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        color: var(--white);
+      }
+
+      .gallery-slide__caption h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .gallery-slide__caption p {
+        color: var(--gray-300);
+      }
+
+      .gallery-thumbs {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        padding: 0.5rem;
+        background: var(--dark);
+        border-radius: 0 0 16px 16px;
+      }
+
+      .gallery-thumb {
+        flex: 1;
+        height: 80px;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        opacity: 0.5;
+        transition: all 0.3s;
+        border: 2px solid transparent;
+      }
+
+      .gallery-thumb:hover {
+        opacity: 0.8;
+      }
+
+      .gallery-thumb.active {
+        opacity: 1;
+        border-color: var(--primary);
+      }
+
+      .gallery-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .gallery-slider .slider-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        border: none;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        font-size: 1.25rem;
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.2s;
+      }
+
+      .gallery-slider .slider-btn:hover {
+        background: var(--white);
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      .gallery-slider .slider-btn--left {
+        left: 1rem;
+      }
+      .gallery-slider .slider-btn--right {
+        right: 1rem;
+      }
+
+      /* ========================================
+       Footer
+       ======================================== */
+      .footer {
+        background: var(--gray-900);
+        color: var(--gray-400);
+        text-align: center;
+        padding: 3rem 2rem;
+      }
+
+      /* ========================================
+       Responsive
+       ======================================== */
+      @media (max-width: 768px) {
+        .nav {
+          padding: 1rem 1.5rem;
+        }
+
+        .nav__links {
+          display: none;
+        }
+
+        .hero-slider {
+          height: 500px;
+        }
+
+        .hero-slide__title {
+          font-size: 2.5rem;
+        }
+
+        .section {
+          padding: 4rem 1.5rem;
+        }
+
+        .product-card {
+          flex: 0 0 260px;
+        }
+
+        .gallery-main {
+          height: 300px;
+        }
+
+        .gallery-thumbs {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="nav">
+      <a href="#" class="nav__logo">TechStore</a>
+      <ul class="nav__links">
+        <li><a href="#products" class="nav__link">Products</a></li>
+        <li><a href="#testimonials" class="nav__link">Reviews</a></li>
+        <li><a href="#gallery" class="nav__link">Gallery</a></li>
+      </ul>
+    </nav>
+
+    <!-- ==========================================
+       SLIDER 1: Hero Slider
+       - Full-width promotional banners
+       - Auto-play optional
+       ========================================== -->
+    <section class="hero">
+      <div class="hero-slider" id="heroSlider">
+        <!-- Slides -->
+        <div class="hero-slide hero-slide--1">
+          <div class="hero-slide__content">
+            <span class="hero-slide__tag">New Arrival</span>
+            <h1 class="hero-slide__title">iPhone 15 Pro Max</h1>
+            <p class="hero-slide__text">
+              Titanium design. A17 Pro chip. The most powerful iPhone ever.
+            </p>
+            <a href="#" class="hero-slide__btn">Shop Now</a>
+          </div>
+        </div>
+
+        <div class="hero-slide hero-slide--2">
+          <div class="hero-slide__content">
+            <span class="hero-slide__tag">Limited Offer</span>
+            <h1 class="hero-slide__title">30% Off Accessories</h1>
+            <p class="hero-slide__text">
+              Grab the best deals on cases, chargers, and more.
+            </p>
+            <a href="#" class="hero-slide__btn">View Deals</a>
+          </div>
+        </div>
+
+        <div class="hero-slide hero-slide--3">
+          <div class="hero-slide__content">
+            <span class="hero-slide__tag">Free Shipping</span>
+            <h1 class="hero-slide__title">Orders Over ₦50,000</h1>
+            <p class="hero-slide__text">
+              Fast delivery nationwide. No hidden fees.
+            </p>
+            <a href="#" class="hero-slide__btn">Start Shopping</a>
+          </div>
+        </div>
+
+        <!-- Arrow Buttons -->
+        <button class="slider-btn slider-btn--left" id="heroLeft">◀</button>
+        <button class="slider-btn slider-btn--right" id="heroRight">▶</button>
+
+        <!-- Dots -->
+        <div class="slider-dots" id="heroDots"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+       SLIDER 2: Products Carousel
+       - Horizontal scrolling cards
+       - Shows multiple items at once
+       ========================================== -->
+    <section class="section" id="products">
+      <div class="section__header">
+        <span class="section__tag">Featured</span>
+        <h2 class="section__title">Trending Products</h2>
+        <p class="section__description">Our most popular items this week</p>
+      </div>
+
+      <div class="products-slider" id="productsSlider">
+        <div class="products-track" id="productsTrack">
+          <div class="product-card">
+            <div class="product-card__image">📱</div>
+            <div class="product-card__body">
+              <span class="product-card__category">Phones</span>
+              <h3 class="product-card__title">Samsung Galaxy S24</h3>
+              <p class="product-card__price">₦650,000 <span>₦750,000</span></p>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__image">💻</div>
+            <div class="product-card__body">
+              <span class="product-card__category">Laptops</span>
+              <h3 class="product-card__title">MacBook Air M3</h3>
+              <p class="product-card__price">
+                ₦1,200,000 <span>₦1,350,000</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__image">🎧</div>
+            <div class="product-card__body">
+              <span class="product-card__category">Audio</span>
+              <h3 class="product-card__title">AirPods Pro 2</h3>
+              <p class="product-card__price">₦180,000 <span>₦220,000</span></p>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__image">⌚</div>
+            <div class="product-card__body">
+              <span class="product-card__category">Wearables</span>
+              <h3 class="product-card__title">Apple Watch Ultra</h3>
+              <p class="product-card__price">₦550,000 <span>₦620,000</span></p>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__image">🎮</div>
+            <div class="product-card__body">
+              <span class="product-card__category">Gaming</span>
+              <h3 class="product-card__title">PlayStation 5</h3>
+              <p class="product-card__price">₦480,000 <span>₦550,000</span></p>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__image">📷</div>
+            <div class="product-card__body">
+              <span class="product-card__category">Cameras</span>
+              <h3 class="product-card__title">Sony A7 IV</h3>
+              <p class="product-card__price">
+                ₦1,800,000 <span>₦2,000,000</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__image">🖥️</div>
+            <div class="product-card__body">
+              <span class="product-card__category">Monitors</span>
+              <h3 class="product-card__title">LG UltraWide 34"</h3>
+              <p class="product-card__price">₦350,000 <span>₦400,000</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrow Buttons -->
+        <button class="slider-btn slider-btn--left" id="productsLeft">◀</button>
+        <button class="slider-btn slider-btn--right" id="productsRight">
+          ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+       SLIDER 3: Testimonials
+       - Fade transition (different from others)
+       - Customer reviews
+       ========================================== -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="section" style="padding-top: 0; padding-bottom: 0">
+        <div class="section__header">
+          <span class="section__tag">Testimonials</span>
+          <h2 class="section__title">What Our Customers Say</h2>
+          <p class="section__description">Real reviews from real people</p>
+        </div>
+
+        <div class="testimonials-slider" id="testimonialsSlider">
+          <div class="testimonial-slide active">
+            <div class="testimonial-card">
+              <div class="testimonial-card__stars">★★★★★</div>
+              <p class="testimonial-card__text">
+                "Amazing service! My order arrived within 24 hours and the
+                product was exactly as described. Will definitely shop here
+                again."
+              </p>
+              <div class="testimonial-card__author">
+                <div class="testimonial-card__avatar">A</div>
+                <div class="testimonial-card__info">
+                  <h4>Adebayo Johnson</h4>
+                  <p>Lagos, Nigeria</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-card__stars">★★★★★</div>
+              <p class="testimonial-card__text">
+                "Best tech store in Nigeria! The prices are competitive and
+                customer support is top-notch. Highly recommended."
+              </p>
+              <div class="testimonial-card__author">
+                <div class="testimonial-card__avatar">C</div>
+                <div class="testimonial-card__info">
+                  <h4>Chioma Okafor</h4>
+                  <p>Abuja, Nigeria</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-card__stars">★★★★★</div>
+              <p class="testimonial-card__text">
+                "I was skeptical at first, but TechStore exceeded my
+                expectations. Original products, fair prices, and great
+                warranty."
+              </p>
+              <div class="testimonial-card__author">
+                <div class="testimonial-card__avatar">E</div>
+                <div class="testimonial-card__info">
+                  <h4>Emmanuel Nwosu</h4>
+                  <p>Port Harcourt, Nigeria</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-card__stars">★★★★★</div>
+              <p class="testimonial-card__text">
+                "Finally found a reliable tech store! The MacBook I ordered came
+                with all accessories and warranty intact. Thank you!"
+              </p>
+              <div class="testimonial-card__author">
+                <div class="testimonial-card__avatar">F</div>
+                <div class="testimonial-card__info">
+                  <h4>Fatima Bello</h4>
+                  <p>Kano, Nigeria</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dots -->
+          <div class="slider-dots" id="testimonialsDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+       SLIDER 4: Image Gallery with Thumbnails
+       - Main image + thumbnail navigation
+       - Click thumbnails to switch
+       ========================================== -->
+    <section class="section" id="gallery">
+      <div class="section__header">
+        <span class="section__tag">Gallery</span>
+        <h2 class="section__title">Store Showcase</h2>
+        <p class="section__description">
+          Take a look at our store and products
+        </p>
+      </div>
+
+      <div class="gallery-slider" id="gallerySlider">
+        <div class="gallery-main">
+          <div class="gallery-slide">
+            <img src="https://picsum.photos/id/1/900/500" alt="Store front" />
+            <div class="gallery-slide__caption">
+              <h3>Our Lagos Flagship Store</h3>
+              <p>Visit us at Victoria Island for the best tech experience</p>
+            </div>
+          </div>
+
+          <div class="gallery-slide">
+            <img
+              src="https://picsum.photos/id/20/900/500"
+              alt="Product display"
+            />
+            <div class="gallery-slide__caption">
+              <h3>Latest Gadgets on Display</h3>
+              <p>Try before you buy — hands-on experience for all products</p>
+            </div>
+          </div>
+
+          <div class="gallery-slide">
+            <img
+              src="https://picsum.photos/id/60/900/500"
+              alt="Workspace setup"
+            />
+            <div class="gallery-slide__caption">
+              <h3>Premium Workspace Setups</h3>
+              <p>Complete your home office with our curated collections</p>
+            </div>
+          </div>
+
+          <div class="gallery-slide">
+            <img src="https://picsum.photos/id/96/900/500" alt="Gaming zone" />
+            <div class="gallery-slide__caption">
+              <h3>Gaming Zone</h3>
+              <p>Test the latest consoles and gaming gear</p>
+            </div>
+          </div>
+
+          <div class="gallery-slide">
+            <img
+              src="https://picsum.photos/id/119/900/500"
+              alt="Accessories wall"
+            />
+            <div class="gallery-slide__caption">
+              <h3>Accessories Wall</h3>
+              <p>Hundreds of cases, chargers, and add-ons to choose from</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thumbnails -->
+        <div class="gallery-thumbs" id="galleryThumbs">
+          <div class="gallery-thumb active" data-slide="0">
+            <img src="https://picsum.photos/id/1/200/100" alt="Thumb 1" />
+          </div>
+          <div class="gallery-thumb" data-slide="1">
+            <img src="https://picsum.photos/id/20/200/100" alt="Thumb 2" />
+          </div>
+          <div class="gallery-thumb" data-slide="2">
+            <img src="https://picsum.photos/id/60/200/100" alt="Thumb 3" />
+          </div>
+          <div class="gallery-thumb" data-slide="3">
+            <img src="https://picsum.photos/id/96/200/100" alt="Thumb 4" />
+          </div>
+          <div class="gallery-thumb" data-slide="4">
+            <img src="https://picsum.photos/id/119/200/100" alt="Thumb 5" />
+          </div>
+        </div>
+
+        <!-- Arrow Buttons -->
+        <button class="slider-btn slider-btn--left" id="galleryLeft">◀</button>
+        <button class="slider-btn slider-btn--right" id="galleryRight">
+          ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>TechStore © 2026 — Built with vanilla JavaScript</p>
+    </footer>
+
+    <script src="sandbox.js"></script>
+  </body>
+</html>
